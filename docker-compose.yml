@@ -1,0 +1,67 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: chat_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass_change_me
+      MYSQL_DATABASE: secure_chat
+      MYSQL_USER: chatapp
+      MYSQL_PASSWORD: chatapp_change_me
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - chat_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: ./web
+    container_name: chat_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: secure_chat
+      DB_USER: chatapp
+      DB_PASS: chatapp_change_me
+      WS_HOST: localhost
+      WS_PORT: 8081
+    volumes:
+      - ./web/public:/var/www/html:rw
+      - uploads_data:/var/www/uploads
+    networks:
+      - chat_net
+
+  websocket:
+    build: ./websocket
+    container_name: chat_ws
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    environment:
+      DB_HOST: db
+      DB_NAME: secure_chat
+      DB_USER: chatapp
+      DB_PASS: chatapp_change_me
+    networks:
+      - chat_net
+
+networks:
+  chat_net:
+    driver: bridge
+
+volumes:
+  db_data:
+  uploads_data:

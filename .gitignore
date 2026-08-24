@@ -1,0 +1,7 @@
+websocket/vendor/
+web/storage/uploads/*
+!web/storage/uploads/.gitkeep
+.env
+*.local
+.DS_Store
+.vscode/
