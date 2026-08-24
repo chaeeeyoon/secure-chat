@@ -1,5 +1,7 @@
 # 매우 안전한 채팅 서비스
 
+개발 편의를 위해 HTTP로 구동(`cookie_secure=0`). 실제 배포 시엔 HTTPS + `cookie_secure=1` + HSTS 적용 필요함
+
 PHP 게시판을 확장한 실시간 채팅 서비스. APM(Apache+PHP+MySQL) + WebSocket(PHP/Ratchet)으로 구성.
 
 ## 실행 방법
