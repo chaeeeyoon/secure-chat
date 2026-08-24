@@ -49,3 +49,7 @@ secure-chat/
     ├── composer.json
     └── server.php
 ```
+## AI 도움 관련
+본 프로젝트는 코드 작성 및 보안 검토 과정에서 Claude(Anthropic)의 도움을 받았습니다.
+- 초기 구현(게시판 확장, 인증, 친구추가, WebSocket 채팅, 파일/URL 첨부) 설계 및 코드 작성
+- 완성된 코드에 대한 보안 취약점 리뷰 및 수정 
